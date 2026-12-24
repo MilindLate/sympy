@@ -3881,3 +3881,14 @@ def test_issue_30386():
     # capture original expression before simplification
     f = (1 + cos(x))*sin(2*x)/sin(x)
     assert pi not in _solve_trig2(f, x, S.Reals)
+
+
+def test_nonlinsolve_radical_imageset():
+    x, y = symbols('x y')
+    res1 = nonlinsolve([sqrt(x) - y, sin(y)], [x, y])
+    assert isinstance(res1, FiniteSet)
+    assert any(0 in sx and 0 in sy for sx, sy in res1)
+    assert any(4*pi**2 in sx and 2*pi in sy for sx, sy in res1)
+
+    res2 = nonlinsolve([x + sqrt(y), exp(x) - 1], [x, y])
+    assert (0, 0) in res2
