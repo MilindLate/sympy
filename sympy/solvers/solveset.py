@@ -611,7 +611,7 @@ def _invert_abs(f, g_ys, symbol):
     # then return them as conditions which must be satisfied
     unknown = []
     for a in g_ys.args:
-        ok = a.is_nonnegative if a.is_Number else a.is_positive
+        ok = a.is_nonnegative
         if ok is None:
             unknown.append(a)
         elif not ok:

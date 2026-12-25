@@ -3881,3 +3881,20 @@ def test_issue_30386():
     # capture original expression before simplification
     f = (1 + cos(x))*sin(2*x)/sin(x)
     assert pi not in _solve_trig2(f, x, S.Reals)
+
+
+def test_invert_abs_nonpositive():
+    x = Symbol('x')
+    p = Symbol('p', nonpositive=True)
+    n = Symbol('n', negative=True)
+    yr = Symbol('yr', real=True)
+
+    sol_p = solveset(Abs(x) - p, x, S.Reals)
+    assert sol_p.subs(p, 0) == FiniteSet(0)
+    assert sol_p.subs(p, -1) is S.EmptySet
+
+    sol_y = solveset(Abs(x) + yr**2, x, S.Reals)
+    assert sol_y.subs(yr, 0) == FiniteSet(0)
+    assert sol_y.subs(yr, 1) is S.EmptySet
+
+    assert solveset(Abs(x) - n, x, S.Reals) is S.EmptySet
